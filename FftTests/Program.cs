@@ -28,6 +28,9 @@ namespace FftTests
             WindowTests windowTests = new WindowTests(runner);
             windowTests.RunAll();
 
+            PeakPickerTests peakTests = new PeakPickerTests(runner);
+            peakTests.RunAll();
+
             // Print summary
             runner.PrintSummary();
 
