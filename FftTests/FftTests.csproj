@@ -41,6 +41,7 @@
     <Compile Include="FftTests.cs" />
     <Compile Include="WindowTests.cs" />
     <Compile Include="PeakPickerTests.cs" />
+    <Compile Include="CsvReaderTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

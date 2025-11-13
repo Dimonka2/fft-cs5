@@ -31,6 +31,9 @@ namespace FftTests
             PeakPickerTests peakTests = new PeakPickerTests(runner);
             peakTests.RunAll();
 
+            CsvReaderTests csvTests = new CsvReaderTests(runner);
+            csvTests.RunAll();
+
             // Print summary
             runner.PrintSummary();
 
