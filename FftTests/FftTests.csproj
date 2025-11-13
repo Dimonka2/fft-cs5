@@ -39,6 +39,7 @@
     <Compile Include="ComplexTests.cs" />
     <Compile Include="DspUtilsTests.cs" />
     <Compile Include="FftTests.cs" />
+    <Compile Include="WindowTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

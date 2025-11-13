@@ -25,6 +25,9 @@ namespace FftTests
             FftTests fftTests = new FftTests(runner);
             fftTests.RunAll();
 
+            WindowTests windowTests = new WindowTests(runner);
+            windowTests.RunAll();
+
             // Print summary
             runner.PrintSummary();
 

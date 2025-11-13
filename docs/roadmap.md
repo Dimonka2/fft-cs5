@@ -129,29 +129,42 @@
 
 ---
 
-## Phase 4: Windowing Functions (Signal Processing)
+## Phase 4: Windowing Functions (Signal Processing) ✅ COMPLETE
 
 **Goal:** Implement Hann window for leakage reduction
 
 ### 4.1 Window Functions (FftCore/Windows.cs)
 
 **Tasks:**
-- [ ] Implement `Hann(double[] x)` - in-place application
-- [ ] Formula: w[n] = 0.5 * (1 - cos(2π·n/(N-1)))
-- [ ] Add optional `HannWindow(int N)` - returns window coefficients
+- [x] Implement `Hann(double[] x)` - in-place application
+- [x] Implement `Hann(Complex[] x)` - complex signal windowing
+- [x] Formula: w[n] = 0.5 * (1 - cos(2π·n/(N-1)))
+- [x] Add `HannWindow(int N)` - returns window coefficients
+- [x] Add `RectangularWindow(int N)` - no windowing baseline
+- [x] Add `CoherentGain()` - amplitude correction factor
+- [x] Add `EquivalentNoiseBandwidth()` - resolution metric
+- [x] Full XML documentation
 
-**Tests:**
-- [ ] **Symmetry:** w[n] = w[N-1-n]
-- [ ] **Endpoints:** w[0] = w[N-1] = 0
-- [ ] **Peak:** w[N/2] ≈ 1.0
-- [ ] **Leakage test:** Off-bin tone (64.5 bins) with/without window
-  - Verify side-lobe reduction > 20 dB
+**Tests (8 tests, all passing):**
+- [x] **Symmetry:** w[n] = w[N-1-n] ✅
+- [x] **Endpoints:** w[0] = w[N-1] = 0 (tested for N ∈ {64,128,256,1024}) ✅
+- [x] **Peak:** w[N/2] ≈ 1.0 within 0.001 ✅
+- [x] **Coherent gain:** CG ≈ 0.5 for Hann ✅
+- [x] **ENBW:** ≈ 1.5 bins for Hann ✅
+- [x] **Rectangular properties:** CG=1.0, ENBW=1.0 ✅
+- [x] **Leakage reduction:** Off-bin tone (64.5 bins) with/without window ✅
+  - Achieved 31.4 dB side-lobe suppression (> 20 dB target)
+- [x] **Complex signal:** Window applied to Re & Im correctly ✅
 
 **Deliverables:**
-- ✓ Working Hann window implementation
-- ✓ Tests validate window properties and leakage reduction
+- ✓ Working Hann window implementation (170 LOC)
+- ✓ All 8 window tests pass
+- ✓ Leakage reduction verified: 31.4 dB suppression
+- ✓ Supports both real and complex signals
+- ✓ Utility functions for window analysis
 
-**Time Estimate:** 1-2 hours
+**Status:** COMPLETE - All tests pass (44/44 total)
+**Completed:** 2025-11-13
 
 ---
 
@@ -406,20 +419,20 @@
 
 ## Progress Tracking
 
-### Overall Progress: 33% Complete (32/96 tasks)
+### Overall Progress: 40% Complete (38/96 tasks)
 
 | Phase | Status | Progress | Notes |
 |-------|--------|----------|-------|
 | 1. Project Setup | ✅ Complete | 7/7 | Foundation - DONE! |
 | 2. Complex & Utils | ✅ Complete | 13/13 | Core types - DONE! |
-| 3. FFT Implementation | ✅ Complete | 12/12 | **Critical path - DONE! 36 tests pass** |
-| 4. Windowing | ⬜ Not Started | 0/6 | Signal processing - NEXT |
-| 5. Peak Detection | ⬜ Not Started | 0/11 | Harmonic analysis |
+| 3. FFT Implementation | ✅ Complete | 12/12 | **Critical path - DONE!** |
+| 4. Windowing | ✅ Complete | 6/6 | Signal processing - DONE! 44 tests pass |
+| 5. Peak Detection | ⬜ Not Started | 0/11 | Harmonic analysis - NEXT |
 | 6. CSV Reader | ⬜ Not Started | 0/13 | I/O & parsing |
 | 7. CLI Application | ⬜ Not Started | 0/13 | User interface |
 | 8. Integration Tests | ⬜ Not Started | 0/9 | Validation |
 | 9. Documentation | ⬜ Not Started | 0/12 | Finalization |
-| **TOTAL** | **In Progress** | **32/96 tasks** | **Core complete! Phase 4 next** |
+| **TOTAL** | **In Progress** | **38/96 tasks** | **DSP core complete! Phase 5 next** |
 
 ### Legend
 - ⬜ Not Started
